@@ -1,415 +1,742 @@
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <base href="https://themewagon.github.io/sungo">
-    <link rel="icon" type="image/svg+xml" href="https://www.gstatic.com/images/branding/googleg_gradient/1x/googleg_gradient_standard_32dp.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nirbytes 1000+ Proxies 2026</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirbytes Academy — Learn Space Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
 
-    <link rel="stylesheet" crossorigin="" href="/sungo/assets/index-BxSIOMPC.css">
-    <style>
-        .replies {
-            margin-left: 120px !important;
-            margin-bottom: 20px;
-        }
-        input{
-            color: #333 !important;
-        }
-        .btn, .modal-content, input, textarea{
-            border-radius: 0 !important;
-        }
-    </style>
+/* ========== TOKENS ========== */
+:root{
+  --space:#0B0F1E;
+  --panel:#1A2138;
+  --border:#2D3655;
+  --starlight:#F4F1E8;
+  --starlight-dim:#A8AFC7;
+  --amber:#FFB347;
+  --amber-dim:#8a6a33;
+  --cyan:#6FCBE8;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max: 1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--space);
+  color:var(--starlight);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%; display:block;}
+button{font-family:inherit; cursor:pointer;}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px;}
+
+.wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  display:flex; align-items:center; gap:8px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan);}
+
+.section-title{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing:-0.01em;
+  margin-bottom:8px;
+}
+.section-sub{
+  color:var(--starlight-dim);
+  max-width:560px;
+  font-size:1rem;
+  margin-bottom:48px;
+}
+section{padding:96px 0;}
+
+/* ========== STARFIELD BG ========== */
+.stars, .stars2, .stars3{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+}
+.stars{background-image:
+  radial-gradient(1px 1px at 20% 30%, white, transparent),
+  radial-gradient(1px 1px at 70% 60%, white, transparent),
+  radial-gradient(1px 1px at 40% 80%, white, transparent),
+  radial-gradient(1px 1px at 90% 10%, white, transparent),
+  radial-gradient(1px 1px at 10% 90%, white, transparent),
+  radial-gradient(1px 1px at 55% 45%, white, transparent),
+  radial-gradient(1px 1px at 80% 80%, white, transparent),
+  radial-gradient(1px 1px at 30% 15%, white, transparent);
+  background-size:600px 600px;
+  opacity:0.5;
+  animation:drift 120s linear infinite;
+}
+.stars2{background-image:
+  radial-gradient(1.5px 1.5px at 15% 50%, var(--cyan), transparent),
+  radial-gradient(1.5px 1.5px at 85% 25%, var(--amber), transparent),
+  radial-gradient(1.5px 1.5px at 60% 90%, white, transparent),
+  radial-gradient(1.5px 1.5px at 35% 70%, white, transparent);
+  background-size:800px 800px;
+  opacity:0.4;
+  animation:drift 200s linear infinite reverse;
+}
+@keyframes drift{
+  from{transform:translate(0,0);}
+  to{transform:translate(-400px,-300px);}
+}
+
+/* ========== NAV ========== */
+header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(11,15,30,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+nav{
+  max-width:var(--max); margin:0 auto; padding:18px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--display); font-weight:700; font-size:1.15rem;
+  display:flex; align-items:center; gap:10px;
+}
+.logo-mark{
+  width:28px; height:28px; border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--amber), #c97a1a);
+  box-shadow:0 0 16px rgba(255,179,71,0.5);
+  flex-shrink:0;
+}
+.nav-links{display:flex; gap:32px; font-size:0.92rem; font-weight:500;}
+.nav-links a{color:var(--starlight-dim); transition:color 0.2s;}
+.nav-links a:hover{color:var(--starlight);}
+.nav-cta{
+  background:var(--amber); color:var(--space); font-weight:600;
+  padding:10px 20px; border-radius:6px; font-size:0.88rem;
+  border:none; transition:transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover{transform:translateY(-1px); box-shadow:0 4px 16px rgba(255,179,71,0.35);}
+.nav-toggle{display:none; background:none; border:none; color:var(--starlight); font-size:1.5rem;}
+
+@media (max-width:820px){
+  .nav-links{
+    position:absolute; top:100%; left:0; right:0;
+    flex-direction:column; background:var(--space);
+    border-bottom:1px solid var(--border);
+    padding:20px 24px; gap:18px;
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-toggle{display:block;}
+  .nav-cta{display:none;}
+}
+
+/* ========== HERO ========== */
+.hero{
+  position:relative; z-index:1;
+  padding:80px 0 60px;
+  display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center;
+}
+.hero h1{
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(2.4rem, 5vw, 3.6rem);
+  line-height:1.08; letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+.hero h1 em{color:var(--amber); font-style:normal;}
+.hero p{color:var(--starlight-dim); font-size:1.08rem; max-width:480px; margin-bottom:32px;}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+.btn-primary{
+  background:var(--amber); color:var(--space); font-weight:600;
+  padding:14px 26px; border-radius:7px; border:none; font-size:0.95rem;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,179,71,0.35);}
+.btn-secondary{
+  background:transparent; color:var(--starlight); font-weight:600;
+  padding:14px 26px; border-radius:7px; border:1px solid var(--border); font-size:0.95rem;
+  transition:border-color 0.2s, background 0.2s;
+}
+.btn-secondary:hover{border-color:var(--cyan); background:rgba(111,203,232,0.06);}
+.hero-stats{display:flex; gap:36px;}
+.hero-stat .num{font-family:var(--mono); font-size:1.5rem; color:var(--cyan); font-weight:500;}
+.hero-stat .label{font-size:0.8rem; color:var(--starlight-dim);}
+
+/* ---- Nirbytes carousel (signature element) ---- */
+.orbit-stage{
+  position:relative; aspect-ratio:1/1; max-width:480px; margin:0 auto;
+}
+.orbit-ring{
+  position:absolute; border:1px dashed rgba(111,203,232,0.25); border-radius:50%;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.ring-1{width:62%; height:62%;}
+.ring-2{width:84%; height:84%;}
+.ring-3{width:100%; height:100%;}
+.sun{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:88px; height:88px; border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, #ffd98a, var(--amber) 60%, #b06b1c);
+  box-shadow:0 0 50px rgba(255,179,71,0.45), 0 0 100px rgba(255,179,71,0.2);
+  z-index:5;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:0.62rem; color:var(--space); font-weight:600;
+  text-align:center; letter-spacing:0.02em;
+}
+.orbiter-track{
+  position:absolute; top:50%; left:50%; width:62%; height:62%;
+  transform:translate(-50%,-50%);
+  animation:spin 36s linear infinite;
+}
+.orbiter-track.t2{width:84%; height:84%; animation-duration:54s;}
+.orbiter-track.t3{width:100%; height:100%; animation-duration:74s;}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);}}
+.planet{
+  position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+  width:18px; height:18px; border-radius:50%; border:none; padding:0;
+  background:var(--panel); border:2px solid var(--cyan);
+  cursor:pointer; transition:transform 0.25s, box-shadow 0.25s;
+}
+.planet:hover, .planet.active{
+  transform:translateX(-50%) scale(1.4);
+  box-shadow:0 0 16px var(--cyan);
+}
+.planet.active{background:var(--cyan);}
+.orbit-caption{
+  position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+  width:min(280px, 90%);
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:14px 18px; text-align:left;
+}
+.orbit-caption .oc-tag{font-family:var(--mono); font-size:0.68rem; color:var(--amber); margin-bottom:4px; letter-spacing:0.05em;}
+.orbit-caption .oc-title{font-family:var(--display); font-weight:600; font-size:0.98rem; margin-bottom:2px;}
+.orbit-caption .oc-desc{font-size:0.82rem; color:var(--starlight-dim);}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; text-align:center;}
+  .hero p{margin-left:auto; margin-right:auto;}
+  .hero-ctas, .hero-stats{justify-content:center;}
+  .orbit-stage{margin-top:20px;}
+}
+
+/* ========== COURSES ========== */
+.courses-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:22px;
+}
+.course-card{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  padding:26px; position:relative; overflow:hidden;
+  transition:transform 0.25s, border-color 0.25s;
+}
+.course-card:hover{transform:translateY(-4px); border-color:var(--cyan);}
+.course-card::before{
+  content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+  background:linear-gradient(90deg, var(--amber), var(--cyan));
+}
+.course-icon{
+  width:46px; height:46px; border-radius:10px; background:rgba(111,203,232,0.1);
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:18px;
+}
+.course-level{
+  font-family:var(--mono); font-size:0.68rem; color:var(--cyan); letter-spacing:0.06em;
+  text-transform:uppercase; margin-bottom:10px; display:block;
+}
+.course-card h3{font-family:var(--display); font-size:1.15rem; margin-bottom:8px; font-weight:600;}
+.course-card p{color:var(--starlight-dim); font-size:0.9rem; margin-bottom:18px;}
+.course-meta{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:0.82rem; color:var(--starlight-dim); border-top:1px solid var(--border);
+  padding-top:16px;
+}
+.course-meta strong{color:var(--starlight); font-family:var(--mono); font-weight:500;}
+
+/* ========== LEADERBOARD ========== */
+.leaderboard{
+  background:var(--panel); border:1px solid var(--border); border-radius:16px; overflow:hidden;
+}
+.lb-row{
+  display:grid; grid-template-columns:48px 1fr auto auto;
+  align-items:center; gap:18px; padding:18px 28px;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.lb-row:last-child{border-bottom:none;}
+.lb-row:hover{background:rgba(111,203,232,0.04);}
+.lb-rank{
+  font-family:var(--mono); font-size:1.1rem; font-weight:500; color:var(--starlight-dim);
+}
+.lb-row:nth-child(1) .lb-rank{color:var(--amber); font-size:1.3rem;}
+.lb-row:nth-child(2) .lb-rank{color:#cfd4e3;}
+.lb-row:nth-child(3) .lb-rank{color:#c98a4f;}
+.lb-student{display:flex; align-items:center; gap:14px;}
+.lb-avatar{
+  width:42px; height:42px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-weight:600; font-size:0.95rem; color:var(--space);
+}
+.lb-name{font-weight:600; font-size:0.96rem;}
+.lb-course{font-size:0.78rem; color:var(--starlight-dim);}
+.lb-badge{
+  font-family:var(--mono); font-size:0.72rem; padding:5px 10px; border-radius:5px;
+  background:rgba(255,179,71,0.12); color:var(--amber); white-space:nowrap;
+}
+.lb-points{font-family:var(--mono); font-weight:500; color:var(--cyan); white-space:nowrap;}
+@media (max-width:640px){
+  .lb-row{grid-template-columns:32px 1fr auto; gap:10px; padding:16px;}
+  .lb-badge{display:none;}
+  .lb-avatar{width:34px; height:34px; font-size:0.8rem;}
+}
+
+/* ========== HOW IT WORKS ========== */
+.steps{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:0;}
+.step{position:relative; padding:0 28px 0 0;}
+.step:not(:last-child){border-right:1px solid var(--border);}
+.step-num{font-family:var(--mono); color:var(--amber); font-size:0.85rem; margin-bottom:14px;}
+.step h4{font-family:var(--display); font-size:1.05rem; margin-bottom:8px;}
+.step p{font-size:0.88rem; color:var(--starlight-dim);}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr 1fr;}
+  .step:nth-child(2n){border-right:none;}
+  .step{padding:0 18px 28px 0;}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr;}
+  .step{border-right:none !important; padding-bottom:24px;}
+}
+
+/* ========== FAQ ========== */
+.faq-list{max-width:760px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%; background:none; border:none; color:var(--starlight);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 4px; font-family:var(--display); font-size:1rem; font-weight:600;
+  text-align:left;
+}
+.faq-q .plus{font-family:var(--mono); color:var(--cyan); font-size:1.2rem; transition:transform 0.25s; flex-shrink:0; margin-left:16px;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+  color:var(--starlight-dim); font-size:0.92rem;
+}
+.faq-a-inner{padding:0 4px 22px;}
+.faq-item.open .faq-a{max-height:240px;}
+
+/* ========== CONTACT ========== */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+.contact-info h3{font-family:var(--display); font-size:1.3rem; margin-bottom:14px;}
+.contact-info p{color:var(--starlight-dim); margin-bottom:28px; max-width:380px;}
+.contact-detail{display:flex; gap:14px; margin-bottom:18px; font-size:0.92rem;}
+.contact-detail .ci-icon{
+  width:38px; height:38px; border-radius:8px; background:var(--panel); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem;
+}
+.field{margin-bottom:18px;}
+.field label{display:block; font-size:0.82rem; color:var(--starlight-dim); margin-bottom:7px; font-family:var(--mono);}
+.field input, .field textarea{
+  width:100%; background:var(--panel); border:1px solid var(--border); border-radius:7px;
+  padding:13px 14px; color:var(--starlight); font-family:var(--body); font-size:0.94rem;
+  transition:border-color 0.2s;
+}
+.field input:focus, .field textarea:focus{border-color:var(--cyan); outline:none;}
+.field textarea{resize:vertical; min-height:100px;}
+.contact-form button{
+  background:var(--amber); color:var(--space); font-weight:600; border:none;
+  padding:14px 28px; border-radius:7px; font-size:0.95rem; width:100%;
+  transition:transform 0.2s;
+}
+.contact-form button:hover{transform:translateY(-2px);}
+.form-msg{font-size:0.85rem; color:var(--cyan); margin-top:12px; font-family:var(--mono); min-height:1.2em;}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr;}}
+
+/* ========== FOOTER ========== */
+footer{border-top:1px solid var(--border); padding:48px 0 28px; position:relative; z-index:1;}
+.footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-bottom:36px;}
+.footer-cols{display:flex; gap:56px; flex-wrap:wrap;}
+.footer-col h5{font-family:var(--mono); font-size:0.75rem; color:var(--starlight-dim); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;}
+.footer-col a{display:block; font-size:0.9rem; color:var(--starlight-dim); margin-bottom:10px; transition:color 0.2s;}
+.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding-top:24px; border-top:1px solid var(--border);
+  font-size:0.82rem; color:var(--starlight-dim);
+}
+
+/* utility */
+.center-head{text-align:center; margin-left:auto; margin-right:auto;}
+.center-head .section-sub{margin-left:auto; margin-right:auto;}
+</style>
 </head>
-
 <body>
-    <div id="root">
-        <header>
-            <div class="header-top-section fix undefined " style="display: none;">
-                <div class="container-fluid">
-                    <div class="header-top-wrapper undefined">
-                        <ul class="contact-list">
-                            <li><i class="far fa-envelope"></i><a class="link"
-                                    href="mailto:info@example.com">info@example.com</a></li>
-                            <li><i class="fa-solid fa-phone-volume"></i><a href="tel:2086660112">+208-666-0112</a></li>
-                        </ul>
-                        <div class="top-right">
-                            <div class="social-icon d-flex align-items-center"><span>Follow Us:</span><a
-                                    href="/sungo/news-details" data-discover="true"><i
-                                        class="fab fa-facebook-f"></i></a><a href="/sungo/news-details"
-                                    data-discover="true"><i class="fa-brands fa-x-twitter"></i></a><a
-                                    href="/sungo/news-details" data-discover="true"><i
-                                        class="fa-brands fa-linkedin-in"></i></a><a href="/sungo/news-details"
-                                    data-discover="true"><i class="fa-brands fa-youtube"></i></a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="header-sticky" class="header-1  ">
-                <div class="container-fluid">
-                    <div class="mega-menu-wrapper">
-                        <div class="header-main style-2">
-                            <div class="header-left">
-                                <div class="logo"><a class="header-logo" href="javascript:void(0)"><img
-                                            src="https://nirbytes.com/storage/DUD4Pwf1WpQEB9SB2wuwzNjNjxFEXJ-metaTE9ORyBXRUJTSVRFXzExem9uLmpwZw==-.jpg"
-                                            alt="logo-img" height="70"></a></div>
-                            </div>
-                            <div class="header-right d-flex justify-content-end align-items-center">
-                                <div class="mean__menu-wrapper d-lg-block d-none">
-                                    <div class="main-menu">
-                                        <nav id="mobile-menu">
-                                            <ul>
-                                                <li class="menu-thumb  active"><a href="javascript:void(0)"
-                                                        data-discover="true">Home</a>
-                                                    <ul class="submenu has-homemenu" style="display: none;">
-                                                        <li class="homemenu-items">
-                                                            <div class="homemenu">
-                                                                <div class="homemenu-thumb"><img
-                                                                        src="/sungo/img/header/home-1.jpg" alt="img">
-                                                                    <div class="demo-button"><a class="theme-btn"
-                                                                            href="/sungo/"
-                                                                            data-discover="true"><span>Multi
-                                                                                Page</span></a><a class="theme-btn"
-                                                                            href="/sungo/home-one-single"
-                                                                            data-discover="true"><span>One
-                                                                                Page</span></a></div>
-                                                                </div>
-                                                                <div class="homemenu-content text-center">
-                                                                    <h4 class="homemenu-title">Home 01</h4>
-                                                                </div>
-                                                            </div>
-                                                            <div class="homemenu">
-                                                                <div class="homemenu-thumb"><img
-                                                                        src="/sungo/img/header/home-2.jpg" alt="img">
-                                                                    <div class="demo-button"><a class="theme-btn"
-                                                                            href="/sungo/home-two"
-                                                                            data-discover="true"><span>Multi
-                                                                                Page</span></a><a class="theme-btn"
-                                                                            href="/sungo/home-two-single"
-                                                                            data-discover="true"><span>One
-                                                                                Page</span></a></div>
-                                                                </div>
-                                                                <div class="homemenu-content text-center">
-                                                                    <h4 class="homemenu-title">Home 02</h4>
-                                                                </div>
-                                                            </div>
-                                                            <div class="homemenu">
-                                                                <div class="homemenu-thumb"><img
-                                                                        src="/sungo/img/header/home-3.jpg" alt="img">
-                                                                    <div class="demo-button"><a class="theme-btn"
-                                                                            href="/sungo/home-three"
-                                                                            data-discover="true"><span>Multi
-                                                                                Page</span></a><a class="theme-btn"
-                                                                            href="/sungo/home-three-single"
-                                                                            data-discover="true"><span>One
-                                                                                Page</span></a></div>
-                                                                </div>
-                                                                <div class="homemenu-content text-center">
-                                                                    <h4 class="homemenu-title">Home 03</h4>
-                                                                </div>
-                                                            </div>
-                                                            <div class="homemenu">
-                                                                <div class="homemenu-thumb"><img
-                                                                        src="/sungo/img/header/home-4.jpg" alt="img">
-                                                                    <div class="demo-button"><a class="theme-btn"
-                                                                            href="/sungo/home-four"
-                                                                            data-discover="true"><span>Multi
-                                                                                Page</span></a><a class="theme-btn"
-                                                                            href="/sungo/home-four-single"
-                                                                            data-discover="true"><span>One
-                                                                                Page</span></a></div>
-                                                                </div>
-                                                                <div class="homemenu-content text-center">
-                                                                    <h4 class="homemenu-title">Home 04</h4>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li class="  "><a
-                                                        href="javascript:window.alert('Hello its nirbytes new proxy site.')"
-                                                        data-discover="true">About </a>
-                                                </li>
 
-                                                <li class=" has-dropdown "><a href="javascript:void(0)"
-                                                        data-discover="true">YouTube <i
-                                                            class="fas fa-angle-down"></i></a>
-                                                    <ul class="submenu">
-                                                        <li><a href="javascript:window.open('https://youtube.com/@nirbytes','_blank')"
-                                                                data-discover="true">View Channel</a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
+<div class="stars" aria-hidden="true"></div>
+<div class="stars2" aria-hidden="true"></div>
 
-                                            </ul>
-                                        </nav>
-                                    </div>
-                                </div><a class="search-trigger search-icon" href="javascript:void(0)"
-                                    data-discover="true"><i class="fal fa-search"></i></a>
-                                <div class="search-wrap" style="display: none;">
-                                    <div class="search-inner"><i class="fas fa-times search-close"
-                                            id="search-close"></i>
-                                        <div class="search-cell">
-                                            <form method="get">
-                                                <div class="search-field-holder"><input type="search"
-                                                        class="main-search-input" placeholder="Search..."></div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
+<header>
+  <nav>
+    <div class="logo"><span class="logo-mark"></span>Nirbytes Academy</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#students">Top Students</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Enroll Now</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
 
-        <section class="news-standard fix ">
-            <div class="container">
-                <div class="news-details-area">
-                    <div class="row g-5">
-                        <div class="col-12 col-lg-10 mx-auto">
-                            <div class="blog-post-details">
+<main>
 
-
-                                <div class="refresh" id="refresh"></div>
-
-                                <div class="comment-form-wrap pt-5">
-                                    <h3>Leave a comments</h3>
-                                    <form id="commentForm"  method="POST">
-                                        <div class="row g-4">
-                                            <div class="col-lg-6">
-                                                <div class="form-clt"><input type="text" name="name" id="name"
-                                                        placeholder="Your Name" required></div>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <div class="form-clt"><input type="text" type="email" name="email" id="email2"
-                                                        placeholder="Your Email" required></div>
-                                            </div>
-                                            <div class="col-lg-12">
-                                                <div class="form-clt"><textarea name="comment" id="message"
-                                                        placeholder="Write Message" required></textarea></div>
-                                            </div>
-                                            <div class="col-lg-6"><button type="submit" class="theme-btn ">post
-                                                    comment<i class="fa-solid fa-arrow-right-long"></i></button></div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-lg-4 d-none">
-                            <div class="main-sidebar">
-                                <div class="single-sidebar-widget">
-                                    <div class="wid-title">
-                                        <h3>Search</h3>
-                                    </div>
-                                    <div class="search-widget">
-                                        <form action="#"><input type="text" placeholder="Search here"><button
-                                                type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                                        </form>
-                                    </div>
-                                </div>
-                                <div class="single-sidebar-widget">
-                                    <div class="wid-title">
-                                        <h3>Categories</h3>
-                                    </div>
-                                    <div class="news-widget-categories">
-                                        <ul>
-                                            <li class=""><a href="/sungo/news-details" data-discover="true">Database
-                                                    Security</a><span>(8)</span></li>
-                                            <li class=""><a href="/sungo/news-details" data-discover="true">IT
-                                                    Consultancy</a><span>(11)</span></li>
-                                            <li class="active"><a href="/sungo/news-details" data-discover="true">App
-                                                    Development</a><span>(12)</span></li>
-                                            <li class=""><a href="/sungo/news-details" data-discover="true">UI/UX
-                                                    Design</a><span>(18)</span></li>
-                                            <li class=""><a href="/sungo/news-details" data-discover="true">Cyber
-                                                    Security</a><span>(7)</span></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="single-sidebar-widget">
-                                    <div class="wid-title">
-                                        <h3>Recent Post</h3>
-                                    </div>
-                                    <div class="recent-post-area">
-                                        <div class="recent-items">
-                                            <div class="recent-thumb"><img src="/sungo/img/news/pp3.jpg" alt="img">
-                                            </div>
-                                            <div class="recent-content">
-                                                <ul>
-                                                    <li><i class="fa-solid fa-calendar-days"></i>18 Dec, 2025</li>
-                                                </ul>
-                                                <h6><a href="/sungo/news-details" data-discover="true">Colgate-Palmolive
-                                                        Renews with Morz in Malaysia Soon</a></h6>
-                                            </div>
-                                        </div>
-                                        <div class="recent-items">
-                                            <div class="recent-thumb"><img src="/sungo/img/news/pp4.jpg" alt="img">
-                                            </div>
-                                            <div class="recent-content">
-                                                <ul>
-                                                    <li><i class="fa-solid fa-calendar-days"></i>18 Dec, 2025</li>
-                                                </ul>
-                                                <h6><a href="/sungo/news-details" data-discover="true">Bill Gates
-                                                        Launches Clean Energy Investment Fund</a></h6>
-                                            </div>
-                                        </div>
-                                        <div class="recent-items">
-                                            <div class="recent-thumb"><img src="/sungo/img/news/pp5.jpg" alt="img">
-                                            </div>
-                                            <div class="recent-content">
-                                                <ul>
-                                                    <li><i class="fa-solid fa-calendar-days"></i>18 Dec, 2025</li>
-                                                </ul>
-                                                <h6><a href="/sungo/news-details" data-discover="true">Metal Roofing:
-                                                        The Best for Solar Panels</a></h6>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="single-sidebar-widget">
-                                    <div class="wid-title">
-                                        <h3>Tags</h3>
-                                    </div>
-                                    <div class="news-widget-categories">
-                                        <div class="tagcloud"><a href="/sungo/news-details"
-                                                data-discover="true">Uncategorized</a><a href="/sungo/news-details"
-                                                data-discover="true">Construction</a><a href="/sungo/news-details"
-                                                data-discover="true">Projects</a><a href="/sungo/news-details"
-                                                data-discover="true">Expansion</a><a href="/sungo/news-details"
-                                                data-discover="true">Design</a><a href="/sungo/news-details"
-                                                data-discover="true">Corporat</a><a href="/sungo/news-details"
-                                                data-discover="true">Branding</a></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <footer class="footer-section footer-bg " style="margin-top: 100px;">
-            <div class="footer-bottom style-2 ">
-                <div class="container-fluid">
-                    <div class="footer-wrapper d-flex align-items-center justify-content-between">
-                        <p class=" color-2">© All
-                            Copyright 2026 by <a href="javascript:void(0)" data-discover="true">Nirbytes</a> • Powered
-                            by <a href="javascript:void(0)">ThemeWagon</a></p>
-                        <ul class="footer-menu ">
-                            <li><a href="javascript:void(0)" data-discover="true">Home</a></li>
-                            <li><a href="javascript:void(0)" data-discover="true">Privacy Policy</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </footer>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">Mission Control for Curious Minds</div>
+      <h1>Learn space science <em>like an astronaut</em> in training.</h1>
+      <p>Nirbytes Academy turns astronomy, physics, and space exploration into guided missions for learners ages 10–16. Real telescopes, real data, real wonder.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary">Start Your First Mission</button>
+        <button class="btn-secondary">Browse Courses</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">12,400+</div><div class="label">Cadets enrolled</div></div>
+        <div class="hero-stat"><div class="num">38</div><div class="label">Missions (courses)</div></div>
+        <div class="hero-stat"><div class="num">4.9★</div><div class="label">Average rating</div></div>
+      </div>
     </div>
 
-<div class="modal replyModel "  id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Modal title</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="orbit-stage" id="orbitStage">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+      <div class="sun">FEATURED<br>MISSIONS</div>
+
+      <div class="orbiter-track t1">
+        <button class="planet active" data-i="0" aria-label="Show Rocket Science 101"></button>
       </div>
-      <div class="modal-body">
-        <form id="replyForm" method="post">
-            <div class="form-group mt-2"><label for="">Full Name</label><input placeholder="John Doe" name="name" required type="text" class="form-control"></div>
-            <div class="form-group mt-2"><label for="">Email Address</label><input placeholder="jane@mail.com" name="email" required type="email" class="form-control"></div>
-            <div class="form-group mt-2"><label for="">Reply</label><textarea name="comment" id="replyBody" required class="form-control"></textarea></div>
-        </form>
+      <div class="orbiter-track t2">
+        <button class="planet" data-i="1" aria-label="Show Exoplanet Hunters" style="animation-delay:0s;"></button>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-primary" id="replyPostBtn">Post reply</button>
+      <div class="orbiter-track t3">
+        <button class="planet" data-i="2" aria-label="Show Telescope Basics"></button>
+      </div>
+
+      <div class="orbit-caption">
+        <div class="oc-tag" id="ocTag">MISSION 01</div>
+        <div class="oc-title" id="ocTitle">Rocket Science 101</div>
+        <div class="oc-desc" id="ocDesc">Build, simulate, and launch model rockets while learning real propulsion physics.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" class="wrap">
+    <div class="eyebrow">Curriculum</div>
+    <h2 class="section-title">Choose your mission</h2>
+    <p class="section-sub">Every course is project-based — cadets finish with something they built, simulated, or discovered, not just a quiz score.</p>
+
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon">🚀</div>
+        <span class="course-level">Beginner · Ages 10–12</span>
+        <h3>Rocket Science 101</h3>
+        <p>Design and simulate model rockets, learning thrust, drag, and Nirbytes basics through hands-on builds.</p>
+        <div class="course-meta"><span>6 weeks</span><strong>★ 4.9</strong></div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🪐</div>
+        <span class="course-level">Intermediate · Ages 12–14</span>
+        <h3>Exoplanet Hunters</h3>
+        <p>Use real telescope data to detect distant planets with the transit method, just like working astronomers.</p>
+        <div class="course-meta"><span>8 weeks</span><strong>★ 4.8</strong></div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🔭</div>
+        <span class="course-level">Beginner · Ages 10–13</span>
+        <h3>Telescope Basics</h3>
+        <p>From backyard stargazing to your first deep-sky photo — learn to read the night sky with confidence.</p>
+        <div class="course-meta"><span>4 weeks</span><strong>★ 4.9</strong></div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🛰️</div>
+        <span class="course-level">Advanced · Ages 14–16</span>
+        <h3>Nirbytes Mechanics</h3>
+        <p>Calculate real satellite orbits and plan a mission trajectory using the same math NASA engineers use.</p>
+        <div class="course-meta"><span>10 weeks</span><strong>★ 4.7</strong></div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🌌</div>
+        <span class="course-level">Intermediate · Ages 12–15</span>
+        <h3>Cosmology & Deep Space</h3>
+        <p>Explore galaxies, black holes, and the Big Bang through visualizations and guided thought experiments.</p>
+        <div class="course-meta"><span>7 weeks</span><strong>★ 4.8</strong></div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">👩‍🚀</div>
+        <span class="course-level">Beginner · Ages 11–16</span>
+        <h3>Life as an Astronaut</h3>
+        <p>Train like ISS crew: nutrition, exercise, and decision-making under pressure in microgravity scenarios.</p>
+        <div class="course-meta"><span>5 weeks</span><strong>★ 4.9</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP STUDENTS -->
+  <section id="students" class="wrap">
+    <div class="eyebrow">Cadet Leaderboard</div>
+    <h2 class="section-title">Top students this term</h2>
+    <p class="section-sub">Ranked by mission points earned across courses, labs, and stargazing logs.</p>
+
+    <div class="leaderboard">
+      <div class="lb-row">
+        <div class="lb-rank">1</div>
+        <div class="lb-student">
+          <div class="lb-avatar" style="background:var(--amber);">AK</div>
+          <div><div class="lb-name">Anya Kapoor</div><div class="lb-course">Nirbytes Mechanics</div></div>
+        </div>
+        <div class="lb-badge">🏆 Top Cadet</div>
+        <div class="lb-points">3,420 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">2</div>
+        <div class="lb-student">
+          <div class="lb-avatar" style="background:#cfd4e3;">LM</div>
+          <div><div class="lb-name">Liam Mercer</div><div class="lb-course">Exoplanet Hunters</div></div>
+        </div>
+        <div class="lb-badge">🥈 Pathfinder</div>
+        <div class="lb-points">3,180 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">3</div>
+        <div class="lb-student">
+          <div class="lb-avatar" style="background:#c98a4f;">SR</div>
+          <div><div class="lb-name">Sofia Reyes</div><div class="lb-course">Cosmology & Deep Space</div></div>
+        </div>
+        <div class="lb-badge">🥉 Navigator</div>
+        <div class="lb-points">2,990 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div>
+        <div class="lb-student">
+          <div class="lb-avatar" style="background:var(--cyan); color:var(--space);">TN</div>
+          <div><div class="lb-name">Theo Nakamura</div><div class="lb-course">Rocket Science 101</div></div>
+        </div>
+        <div class="lb-badge">Rising Star</div>
+        <div class="lb-points">2,710 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div>
+        <div class="lb-student">
+          <div class="lb-avatar" style="background:var(--starlight-dim); color:var(--space);">JO</div>
+          <div><div class="lb-name">Jade Okafor</div><div class="lb-course">Telescope Basics</div></div>
+        </div>
+        <div class="lb-badge">Rising Star</div>
+        <div class="lb-points">2,540 pts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="wrap">
+    <div class="eyebrow">Mission Flow</div>
+    <h2 class="section-title">How Nirbytes Academy works</h2>
+    <p class="section-sub">A simple, structured path from sign-up to your first real discovery.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Pick a mission</h4>
+        <p>Choose a course matched to your age and interest — from rockets to galaxies.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Learn by doing</h4>
+        <p>Short video lessons followed by hands-on labs, simulations, and real data sets.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Get live feedback</h4>
+        <p>Mentors review your work weekly and join live Q&A sessions every Saturday.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Earn your patch</h4>
+        <p>Complete the mission to earn a digital badge and a spot on the leaderboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <p class="section-sub">Can't find what you're looking for? Send us a message below.</p>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q">What ages is Nirbytes Academy for?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Our courses are designed for learners aged 10 to 16, grouped by difficulty level rather than strict age, so cadets can move at their own pace.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need a telescope to join?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">No telescope required for most courses. A few advanced labs offer optional telescope activities, with guidance on affordable beginner models if you want one.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much time does each course take?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Courses run 4 to 10 weeks, with about 2–3 hours of lessons and labs per week, plus an optional weekly live session.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can parents track progress?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — every account includes a parent dashboard showing completed lessons, lab results, and mentor feedback.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a free trial?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Every course includes a free first lesson, no card required, so cadets can try before enrolling.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <div class="eyebrow">Transmission</div>
+    <h2 class="section-title">Get in touch</h2>
+    <p class="section-sub">Questions about courses, billing, or partnerships — our ground crew replies within one business day.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Mission Control HQ</h3>
+        <p>Reach out for enrollment help, school partnerships, or media inquiries.</p>
+        <div class="contact-detail"><div class="ci-icon">✉️</div><div>hello@Nirbytesacademy.com<br><span style="color:var(--starlight-dim); font-size:0.85rem;">General inquiries</span></div></div>
+        <div class="contact-detail"><div class="ci-icon">📞</div><div>+1 (555) 019-2044<br><span style="color:var(--starlight-dim); font-size:0.85rem;">Mon–Fri, 9am–6pm</span></div></div>
+        <div class="contact-detail"><div class="ci-icon">📍</div><div>Remote-first<br><span style="color:var(--starlight-dim); font-size:0.85rem;">Cadets join from 40+ countries</span></div></div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit">Send Transmission</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-top">
+    <div class="logo"><span class="logo-mark"></span>Nirbytes Academy</div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Learn</h5>
+        <a href="#courses">Courses</a>
+        <a href="#how">How it works</a>
+        <a href="#students">Leaderboard</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
       </div>
     </div>
   </div>
-</div>
+  <div class="footer-bottom">
+    <span>© 2026 Nirbytes Academy. All rights reserved.</span>
+    <span>Made for curious minds everywhere 🌍</span>
+  </div>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script>
-    const myModal = new bootstrap.Modal('#staticBackdrop');
-    let replyId = null;
-    let mainURL = "https://app.nirbytes.net/server.php";
+// Mobile nav toggle
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
 
-    const root = document.documentElement;
-root.style.setProperty('--theme', 'red'); // Cha
-root.style.setProperty('--theme2', 'red'); // Cha
+// Orbit carousel data
+const missions = [
+  {tag:'MISSION 01', title:'Rocket Science 101', desc:'Build, simulate, and launch model rockets while learning real propulsion physics.'},
+  {tag:'MISSION 02', title:'Exoplanet Hunters', desc:'Detect distant planets in real telescope data using the transit method.'},
+  {tag:'MISSION 03', title:'Telescope Basics', desc:'Go from backyard stargazing to capturing your first deep-sky photo.'}
+];
+const planets = document.querySelectorAll('.planet');
+const ocTag = document.getElementById('ocTag');
+const ocTitle = document.getElementById('ocTitle');
+const ocDesc = document.getElementById('ocDesc');
+let activeIdx = 0;
 
+function setActive(i){
+  activeIdx = i;
+  planets.forEach(p => p.classList.toggle('active', Number(p.dataset.i) === i));
+  const m = missions[i];
+  ocTag.textContent = m.tag;
+  ocTitle.textContent = m.title;
+  ocDesc.textContent = m.desc;
+}
+planets.forEach(p => p.addEventListener('click', () => setActive(Number(p.dataset.i))));
 
+// Auto-advance caption every 5s (orbits keep spinning regardless)
+let autoTimer = setInterval(() => setActive((activeIdx + 1) % missions.length), 5000);
+document.getElementById('orbitStage').addEventListener('mouseenter', () => clearInterval(autoTimer));
+document.getElementById('orbitStage').addEventListener('mouseleave', () => {
+  autoTimer = setInterval(() => setActive((activeIdx + 1) % missions.length), 5000);
+});
 
-    $('#replyPostBtn').on('click',replyComment);
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
 
-    $(document).on('click','.reply',function(e){
-    
-        let id = $(this).attr('data-id');
-        replyId=id;
-        let name = $(this).attr('data-name');
-        $("#staticBackdrop .modal-title").text("Reply to "+ name + " s Comment.");
-        myModal.show();
-    })
-
-
-
-    function replyComment(){
-       
-        var queryString = $('#replyForm').serialize();
-        let k = new URLSearchParams(queryString);
-        if(k.get('name') == "" || k.get('email') == "" || k.get('reply') == ""){
-            return alert('Please fill all fields.');
-        }
-        queryString = queryString+'&action=replycomment&pid='+replyId;
-
-        if(!replyId) return;
-        //post reply
-        $.ajax({
-            url: mainURL+"?"+queryString,
-            method: "GET",
-            success: function(r){
-                if(r==1){
-                    alert('Reply successfully added!!');
-                    window.location.reload();
-                }
-               // $('#replyForm').trigger('reset');
-            }
-        })
-        
-    }
-
-    $('#commentForm').on('submit',function(e){
-        e.preventDefault();
-
-        var data = $(this).serialize();
-        data = data + '&action=postcomment'
-
-        $.ajax({
-            url: mainURL+"?"+data,
-            method: "GET",
-            success:function(r){
-               if(r == 1) {
-                alert('Comment successfully added!!');
-                window.location.reload();
-
-               }
-            }
-        });
-    })
-
-    function reloadData(){
-        $.ajax({
-            url : mainURL+"?action=refresh",
-            success:function(xtr){
-                //now append html in main 
-                $("#refresh").html(xtr);
-            }
-        })
-    }
-reloadData();
+// Contact form (front-end only demo)
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('formMsg').textContent = '✓ Transmission received — we\'ll reply within 1 business day.';
+  this.reset();
+});
 </script>
-</body>
 
+</body>
 </html>
